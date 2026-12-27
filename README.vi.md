@@ -39,7 +39,7 @@ FOSSBilling 0.8.x, PHP 8.3+, tài khoản my.hitechcloud.vn có token cá nhân 
 
 ## Đã kiểm thử
 
-Module này **chưa** được cài vào FOSSBilling để thử với OTE; nó sinh từ cùng lõi với module Cloud Server (đã thử đầu-cuối). Các lời gọi lõi mà module dùng đã chạy trên OTE (27/12/2026, tài khoản sandbox): đặt mua sản phẩm 1589 + trả bằng số dư, xem chi tiết, gia hạn + trả bằng số dư, tạm ngưng bị từ chối đúng thông báo, huỷ cuối kỳ.
+Gói zip v0.1.0 đã được cài vào FOSSBilling 0.8.9 (PHP 8.5) và thử với OTE (27/12/2026, tài khoản sandbox): cài đặt, kiểm tra kết nối, nhập sản phẩm kèm markup, kích hoạt đơn (đặt mua + trả bằng số dư), xem chi tiết, gia hạn, gửi yêu cầu huỷ, xoá; tạm ngưng bị từ chối đúng thông báo (không giả thành công).
 
 CI chạy bộ kiểm thử vòng đời dùng chung của lõi trên module này với HTTP giả lập (không gọi mạng).
 

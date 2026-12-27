@@ -39,7 +39,7 @@ FOSSBilling 0.8.x, PHP 8.3+, a my.hitechcloud.vn account with a personal access 
 
 ## Tested
 
-This module was **not** installed in FOSSBilling against OTE; it is generated from the same core as the Cloud Server module, which was. The engine calls it makes were run on OTE (27/12/2026, sandbox account): order of product 1589 + credit payment, service details, renewal + credit payment, suspension refused with the documented error, cancellation at end of period.
+The v0.1.0 release zip was installed on FOSSBilling 0.8.9 (PHP 8.5) against OTE (27/12/2026, sandbox account): settings, test connection, product import with markup, order activation (order + credit payment), service details, renewal, cancellation request, delete; suspension refused with the documented error (no fake success).
 
 CI runs the shared lifecycle test-suite of the core against this module with a mock HTTP handler (no network).
 
