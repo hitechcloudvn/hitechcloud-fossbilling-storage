@@ -1,0 +1,51 @@
+{% extends request.ajax ? 'layout_blank.html.twig' : 'layout_default.html.twig' %}
+{% block meta_title %}HiTechCloud Storage & Backup{% endblock %}
+{% set active_menu = 'system' %}
+{% block content %}
+{% set params = admin.extension_config_get({ ext: 'mod_servicehitechcloudstorage' }) %}
+<div class="card">
+  <div class="card-header"><h3 class="card-title">HiTechCloud Storage & Backup — {{ 'Settings'|trans }}</h3></div>
+  <form method="post" action="{{ 'api/admin/extension/config_save'|url }}" {{ fb_api_form({message: 'Settings saved'|trans}) }}>
+    <input type="hidden" name="ext" value="mod_servicehitechcloudstorage">
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">{{ 'Environment'|trans }}</label>
+        <select class="form-select" name="environment">
+          <option value="production"{% if params.environment|default('production') == 'production' %} selected{% endif %}>Production (api.hitechcloud.vn)</option>
+          <option value="ote"{% if params.environment|default('') == 'ote' %} selected{% endif %}>OTE sandbox (ote.hitechcloud.vn)</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">{{ 'Personal access token'|trans }} (hbuat_…)</label>
+        <input class="form-control" type="password" name="token" value="{{ params.token|default('') }}" autocomplete="off">
+        <div class="form-hint">my.hitechcloud.vn → API tokens. Accounts with 2FA must use a token.</div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">{{ 'Pay upstream invoices from account credit'|trans }}</label>
+        <select class="form-select" name="pay_with_credit">
+          <option value="1"{% if params.pay_with_credit|default('1') == '1' %} selected{% endif %}>{{ 'Yes'|trans }}</option>
+          <option value="0"{% if params.pay_with_credit|default('1') == '0' %} selected{% endif %}>{{ 'No'|trans }}</option>
+        </select>
+      </div>
+      <div class="col-md-3"><label class="form-label">{{ 'Markup multiplier'|trans }}</label><input class="form-control" name="markup_multiplier" value="{{ params.markup_multiplier|default('1.2') }}"></div>
+      <div class="col-md-3"><label class="form-label">{{ 'Markup fixed amount'|trans }}</label><input class="form-control" name="markup_fixed" value="{{ params.markup_fixed|default('0') }}"></div>
+      <div class="col-md-2"><label class="form-label">{{ 'Rounding'|trans }}</label><input class="form-control" name="markup_rounding" value="{{ params.markup_rounding|default('1000') }}"></div>
+    </div>
+    <div class="card-footer d-flex gap-2">
+      <button class="btn btn-primary" type="submit">{{ 'Save'|trans }}</button>
+      <a class="btn btn-outline-secondary api-link" href="{{ 'api/admin/servicehitechcloudstorage/test_connection'|url }}" data-api-msg="{{ 'Connection OK'|trans }}">{{ 'Test connection'|trans }}</a>
+    </div>
+  </form>
+</div>
+<div class="card mt-3">
+  <div class="card-header"><h3 class="card-title">{{ 'Import products'|trans }}</h3></div>
+  <form method="post" action="{{ 'api/admin/servicehitechcloudstorage/import'|url }}" {{ fb_api_form({message: 'Products imported (disabled until you review them)'|trans}) }}>
+    <div class="card-body row g-3">
+      <div class="col-md-6"><label class="form-label">{{ 'Upstream product ids (comma separated, empty = all)'|trans }}</label><input class="form-control" name="ids_csv" oninput="this.form.querySelectorAll('.idf').forEach(e=>e.remove());this.value.split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{const i=document.createElement('input');i.type='hidden';i.name='ids[]';i.value=v;i.className='idf';this.form.appendChild(i);})"></div>
+      <div class="col-md-3"><label class="form-label">{{ 'Category'|trans }}</label>{% import 'macro_functions.html.twig' as mf %}{{ mf.selectbox('category_id', admin.product_category_get_pairs, '', 0, 'Select'|trans) }}</div>
+      <div class="col-md-3"><label class="form-label">{{ 'Status'|trans }}</label><select class="form-select" name="status"><option value="disabled">{{ 'Disabled'|trans }}</option><option value="enabled">{{ 'Enabled'|trans }}</option></select></div>
+    </div>
+    <div class="card-footer"><button class="btn btn-primary" type="submit">{{ 'Import'|trans }}</button></div>
+  </form>
+</div>
+{% endblock %}

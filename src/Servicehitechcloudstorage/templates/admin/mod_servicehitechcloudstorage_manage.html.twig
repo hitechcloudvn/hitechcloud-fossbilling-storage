@@ -1,0 +1,19 @@
+{% set s = service %}
+<div class="card-body">
+  <h3 class="card-title">HiTechCloud</h3>
+  <dl class="row mb-3">
+    <dt class="col-4">{{ 'Upstream service id'|trans }}</dt><dd class="col-8">{{ s.upstream_service_id|default('—') }}</dd>
+    <dt class="col-4">{{ 'Upstream product id'|trans }}</dt><dd class="col-8">{{ s.upstream_product_id|default('—') }}</dd>
+    <dt class="col-4">{{ 'Upstream order'|trans }}</dt><dd class="col-8">{{ s.upstream_order_num|default('—') }}</dd>
+    <dt class="col-4">{{ 'Last invoice'|trans }}</dt><dd class="col-8">{{ s.last_invoice_id|default('—') }}</dd>
+    <dt class="col-4">{{ 'Note'|trans }}</dt><dd class="col-8">{{ s.note|default('—') }}</dd>
+  </dl>
+  {% if s.upstream_service_id %}
+  <form method="post" action="{{ 'api/admin/servicehitechcloudstorage/change_package'|url }}" class="row g-2" {{ fb_api_form({message: 'Upgrade requested'|trans}) }}>
+    <input type="hidden" name="order_id" value="{{ order.id }}">
+    <div class="col-md-4"><input class="form-control" type="number" name="upstream_product_id" placeholder="{{ 'New HiTechCloud product id'|trans }}" required></div>
+    <div class="col-md-2"><input class="form-control" name="cycle" placeholder="m / q / a"></div>
+    <div class="col-md-3"><button class="btn btn-outline-primary" type="submit">{{ 'Change package'|trans }}</button></div>
+  </form>
+  {% endif %}
+</div>

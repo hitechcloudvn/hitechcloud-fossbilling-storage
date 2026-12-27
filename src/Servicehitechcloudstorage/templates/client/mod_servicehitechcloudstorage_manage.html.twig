@@ -1,0 +1,30 @@
+{% set s = service %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ 'Service'|trans }}</h5>
+    {% if not s.upstream_service_id %}
+      <p class="text-muted">{{ 'Your service is being set up.'|trans }}</p>
+    {% else %}
+      {% set info = client.servicehitechcloudstorage_info({ order_id: order.id }) %}
+      <dl class="row">
+        {% for k, v in info %}<dt class="col-sm-4">{{ k|replace({'_': ' '})|capitalize }}</dt><dd class="col-sm-8">{{ v is iterable ? v|json_encode : v }}</dd>{% endfor %}
+      </dl>
+      {% for key, a in s.actions %}
+        {% if not a.needs_vm %}
+        <a class="btn btn-sm {{ a.write ? 'btn-outline-primary' : 'btn-outline-secondary' }} api-link" href="{{ 'api/client/servicehitechcloudstorage/action'|url({ order_id: order.id, action: key }) }}"{% if a.write %} data-api-confirm="{{ 'Are you sure?'|trans }}"{% endif %} data-api-reload="1">{{ a.label_en|trans }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if s.actions.vms is defined %}
+        {% set vms = client.servicehitechcloudstorage_action({ order_id: order.id, action: 'vms' }) %}
+        <table class="table table-sm mt-3"><thead><tr><th>VM</th><th>{{ 'Status'|trans }}</th><th></th></tr></thead><tbody>
+        {% for vm in vms.vms|default(vms) %}{% if vm is iterable %}
+          <tr><td>{{ vm.label|default(vm.hostname|default(vm.id)) }}</td><td>{{ vm.status|default('') }}</td><td>
+          {% for act in ['vm_start', 'vm_stop', 'vm_reboot'] %}{% if s.actions[act] is defined %}
+            <a class="btn btn-sm btn-outline-primary api-link" href="{{ 'api/client/servicehitechcloudstorage/action'|url({ order_id: order.id, action: act, vm_id: vm.id }) }}" data-api-confirm="{{ 'Are you sure?'|trans }}" data-api-reload="1">{{ s.actions[act].label_en|trans }}</a>
+          {% endif %}{% endfor %}</td></tr>
+        {% endif %}{% endfor %}
+        </tbody></table>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,31 @@
+{% set config = product.config|default({}) %}
+<form method="post" action="{{ 'api/admin/product/update_config'|url }}" {{ fb_api_form({message: 'Configuration updated'|trans}) }}>
+  <input type="hidden" name="id" value="{{ product.id }}">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">{{ 'HiTechCloud product id'|trans }}</label>
+      <input class="form-control" type="number" name="config[upstream_product_id]" value="{{ config.upstream_product_id|default('') }}" required>
+      <div class="form-hint">{{ 'From the import list or GET /category/{id}/product.'|trans }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ 'Suspension'|trans }}</label>
+      <select class="form-select" name="config[suspend_mode]">
+        <option value="api"{% if config.suspend_mode|default('api') == 'api' %} selected{% endif %}>{{ 'Upstream (VM suspend / power off) — fails when the group has no API'|trans }}</option>
+        <option value="local"{% if config.suspend_mode|default('') == 'local' %} selected{% endif %}>{{ 'Local only — upstream keeps running and is billed'|trans }}</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ 'Cancellation'|trans }}</label>
+      <select class="form-select" name="config[cancel_mode]">
+        <option value="end_of_period"{% if config.cancel_mode|default('end_of_period') == 'end_of_period' %} selected{% endif %}>{{ 'Cancel at end of billing period'|trans }}</option>
+        <option value="immediate"{% if config.cancel_mode|default('') == 'immediate' %} selected{% endif %}>{{ 'Terminate immediately'|trans }}</option>
+      </select>
+    </div>
+    <div class="col-12">
+      <label class="form-label">{{ 'Config options (JSON, sent as "custom")'|trans }}</label>
+      <textarea class="form-control font-monospace" rows="3" name="config[custom]" placeholder='{"3656": {"21223": 1}}'>{{ config.custom|default('') }}</textarea>
+      <div class="form-hint">{{ 'Option ids come from GET /order/{product_id} (forms[].id / items[].id).'|trans }}</div>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-3" type="submit">{{ 'Update'|trans }}</button>
+</form>

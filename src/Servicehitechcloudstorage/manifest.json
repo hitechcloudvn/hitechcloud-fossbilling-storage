@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "type": "module",
+  "id": "servicehitechcloudstorage",
+  "name": "HiTechCloud Storage & Backup",
+  "version": "0.1.0",
+  "description": "Resell HiTechCloud Storage & Backup (my.hitechcloud.vn) through the HiTechCloud User API.",
+  "author": {"name": "HiTechCloud", "url": "https://hitechcloud.vn"},
+  "license": "MIT",
+  "homepage_url": "https://github.com/hitechcloudvn/hitechcloud-fossbilling-storage",
+  "requires": {"fossbilling": ">=0.8.0", "php": ">=8.3", "modules": {}}
+}
