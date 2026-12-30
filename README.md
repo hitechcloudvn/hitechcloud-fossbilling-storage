@@ -1,8 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Storage & Backup for FOSSBilling: A FOSSBilling product type that delivers HiTechCloud Storage & Backup on activation"></p>
+
 # HiTechCloud Storage & Backup for FOSSBilling
 
-[Tiếng Việt](README.vi.md) · Part of the [HiTechCloud reseller modules](https://github.com/hitechcloudvn/hitechcloud-fossbilling-core)
+**English** · [Tiếng Việt](README.vi.md)
 
-FOSSBilling product type **`hitechcloudstorage`** that resells HiTechCloud Storage & Backup (vStorage, Cloud Object Storage (S3), Enterprise File Storage, HA-NAS, Cloud Backup) from [my.hitechcloud.vn](https://my.hitechcloud.vn) through the public User API. Your customers order and pay in your FOSSBilling; the module orders the service on your HiTechCloud reseller account and pays it from your account credit.
+FOSSBilling module `Servicehitechcloudstorage` that adds a product type for HiTechCloud vStorage, Cloud Object Storage (S3), Enterprise File Storage, HA-NAS and Cloud Backup. Your customers order and pay in FOSSBilling; the module orders the service on your [my.hitechcloud.vn](https://my.hitechcloud.vn) account through the public User API and pays it from your credit. The shared code of [hitechcloud-fossbilling-core](https://github.com/hitechcloudvn/hitechcloud-fossbilling-core) ships inside the release zip.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-fossbilling-storage-en.pptx), [PDF](docs/presentation/hitechcloud-fossbilling-storage-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the FOSSBilling module does: Order on activation; S3 connection and usage; Renewal; Product import; Explicit suspension; Cancel and delete"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Order activated → Order sent → Credit payment → Storage ready"></p>
 
 ## Requirements
 
@@ -10,7 +20,7 @@ FOSSBilling 0.8.x, PHP 8.3+, a my.hitechcloud.vn account with a personal access 
 
 ## Install
 
-1. Download `hitechcloud-fossbilling-storage-vX.Y.Z.zip` from [Releases](../../releases) and extract it into FOSSBilling's `modules/` directory (you get `modules/Servicehitechcloudstorage/`, dependencies included).
+1. Download `hitechcloud-fossbilling-storage-vX.Y.Z.zip` from [Releases](https://github.com/hitechcloudvn/hitechcloud-fossbilling-storage/releases) and extract it into FOSSBilling's `modules/` directory (you get `modules/Servicehitechcloudstorage/`, dependencies included).
 2. Admin → Extensions → activate **HiTechCloud Storage & Backup**.
 3. Open its settings: environment (start with **OTE sandbox**), token, *pay upstream invoices from account credit*, markup.
 4. Click **Test connection**, then **Import products** (they are created disabled so you can review names and prices).
@@ -31,7 +41,7 @@ FOSSBilling 0.8.x, PHP 8.3+, a my.hitechcloud.vn account with a personal access 
 | Test connection | `GET /details` |
 | Product import | `admin/servicehitechcloudstorage/import`: products of the group with marked-up prices (1M/3M/6M/1Y/2Y/3Y) |
 
-## Limitations (honest)
+## Limitations
 
 - Suspension, uncancel and package changes depend on what the User API offers; unsupported actions **fail with a clear message** instead of pretending to succeed.
 - The upstream service is billed to your HiTechCloud account from the moment it is created, independently of your customer's payment.
@@ -46,3 +56,7 @@ CI runs the shared lifecycle test-suite of the core against this module with a m
 ## License
 
 MIT
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
